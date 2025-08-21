@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CarWise PRO - Admin Login</title>
+    <style>
+        * {
+            margin: 0; padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #e6e6fa, #d8bfd8); /* Lavender → Light Orchid */
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #4b0082; /* Dark Purple */
+        }
+
+        .login-wrapper {
+            width: 100%;
+            max-width: 420px;
+            padding: 20px;
+        }
+
+        .login-box {
+            background: #f5f5f5; /* WhiteSmoke container */
+            border-radius: 10px;
+            padding: 2.5rem;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .login-header .icon {
+            font-size: 48px;
+            color: #4b0082;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .login-header h2 {
+            font-weight: bold;
+            color: #4b0082;
+            font-size: 24px;
+        }
+
+        .login-header p {
+            font-size: 14px;
+            color: #4b0082;
+            margin-top: 4px;
+        }
+
+        /* Demo credentials */
+        .demo-creds {
+            background: #e6e6fa;
+            border: 1px solid #d8bfd8;
+            color: #4b0082;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 14px;
+            margin-bottom: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #4b0082;
+            margin-bottom: 6px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+            color: #4b0082;
+            background: white;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #32cd32;
+            box-shadow: 0 0 5px rgba(50, 205, 50, 0.4);
+        }
+
+        /* Login button */
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #32cd32, #4caf50);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.1s ease;
+        }
+
+        .btn:hover {
+            background: linear-gradient(135deg, #28a428, #3e8e41);
+            transform: scale(1.02);
+        }
+
+        /* Error & flash messages */
+        .error {
+            color: #d32f2f;
+            text-align: center;
+            margin-bottom: 0.8rem;
+            font-weight: 500;
+            background: #ffe6e6;
+            padding: 6px;
+            border-radius: 4px;
+        }
+
+        .flash {
+            background: #ffebee;
+            color: #c62828;
+            padding: 10px;
+            text-align: center;
+            border-radius: 6px;
+            border: 1px solid #ef9a9a;
+            font-size: 14px;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 12px;
+            color: #4b0082;
+            margin-top: 1.2rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+    </style>
+</head>
+
+<body>
+<div class="login-wrapper">
+    <div class="login-box">
+
+        <!-- Flash message -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <!-- Header -->
+        <div class="login-header">
+            <span class="icon">🚗</span>
+            <h2>Admin Login</h2>
+            <p>Secure access to CarWise PRO dashboard</p>
+        </div>
+
+        <!-- Demo Credentials -->
+        <div class="demo-creds">
+            <strong>Demo Credentials:</strong><br>
+            Username: <code>admin</code><br>
+            Password: <code>password123</code>
+        </div>
+
+        <!-- Error -->
+        {% if error %}
+        <div class="error">{{ error }}</div>
+        {% endif %}
+
+        <!-- Login Form -->
+        <form method="POST" autocomplete="off">
+            <!-- Hidden fake fields to trick browser autofill -->
+            <input type="text" name="fakeusernameremembered" style="display:none">
+            <input type="password" name="fakepasswordremembered" style="display:none">
+
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text"
+                       id="username"
+                       name="username"
+                       placeholder="Enter admin username"
+                       required
+                       autofocus
+                       autocomplete="new-username">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password"
+                       id="password"
+                       name="password"
+                       placeholder="Enter admin password"
+                       required
+                       autocomplete="new-password">
+            </div>
+
+            <button type="submit" class="btn">Login</button>
+        </form>
+
+        <!-- Footer -->
+        <div class="footer-note">
+            © {{ now().year if now else '2025' }} CarWise PRO
+        </div>
+    </div>
+</div>
+
+<!-- External JS (to clear fields + optional animation) -->
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
